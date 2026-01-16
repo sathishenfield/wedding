@@ -1,0 +1,306 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(60, 60, 60, 0.95);
+  z-index: 1000;
+  transition: box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* CENTER CONTAINER */
+.navbar-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.logo.split {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.groom {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.bride {
+  color: #ffb6c1;
+  font-weight: 600;
+}
+
+.heart {
+  animation: pulse 1.5s infinite;
+}
+
+/* HEART ANIMATION */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* DESKTOP LINKS */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links li {
+  color: white;
+  cursor: pointer;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+/* ACTIVE + HOVER */
+.nav-links li::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background: pink;
+  transition: width 0.3s ease;
+}
+
+.nav-links li:hover::after,
+.nav-links li.active::after {
+  width: 100%;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  transition: 0.3s;
+}
+
+/* MOBILE MENU */
+.mobile-menu {
+  display: none;
+  background: #333;
+  text-align: center;
+}
+
+.mobile-menu p {
+  color: white;
+  padding: 15px 0;
+  margin: 0;
+  cursor: pointer;
+  border-bottom: 1px solid #444;
+}
+
+.mobile-menu p.active {
+  color: pink;
+}
+
+.mobile-menu.show {
+  display: block;
+}
+
+/* MOBILE VIEW */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* PREVENT CONTENT HIDING */
+body {
+  padding-top: 75px;
+}
+✅ FINAL RESULT
+/* HERO */
+.hero {
+  height: 100vh;
+  background: url("https://images.unsplash.com/photo-1529634899874-2c7f40e8e5c9")
+    center/cover no-repeat;
+}
+
+.overlay {
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.overlay h1 {
+  font-size: 4rem;
+}
+
+.overlay button {
+  margin-top: 20px;
+  padding: 12px 30px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+/* COUNTDOWN */
+.countdown {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.timer div span {
+  font-size: 3rem;
+}
+
+/* EVENTS */
+.events {
+  padding: 80px 20px;
+  background: #fdf0e6;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.event-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+
+.event-card:hover {
+  transform: translateY(-10px);
+}
+
+/* GALLERY */
+.gallery {
+  padding: 80px 20px;
+}
+
+.gallery .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal img {
+  max-width: 90%;
+  max-height: 90%;
+}
+
+/* FOOTER */
+footer {
+  padding: 20px;
+  text-align: center;
+  background: #222;
+  color: #aaa;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .overlay h1 {
+    font-size: 2.5rem;
+  }
+
+  .navbar ul {
+    display: none;
+  }
+
+  .timer {
+    flex-wrap: wrap;
+  }
+}
+
+.story {
+  padding: 100px 40px;
+}
+
+.story-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.story-text p {
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.story-image img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .story-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+.time-box {
+  animation: pop 1s infinite alternate;
+}
+
+@keyframes pop {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
